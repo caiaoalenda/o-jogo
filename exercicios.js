@@ -34,6 +34,12 @@ panturrilha:{s:[{p:[98,79],t:78,w:[152,52],a:[112,134],a2:[72,134]},{p:[106,83],
 crianca:{s:[{p:[62,106],t:-10,w:[144,132],a:[50,131],f:[-9,2],n:-20},{p:[60,108],t:-12,w:[142,132],a:[50,131],f:[-9,2],n:-20}]},
 quadril:{s:[{p:[92,104],t:90,r:[14,28],a:[122,134],a2:[46,130],f2:[-9,2]},{p:[101,106],t:94,r:[8,30],a:[122,134],a2:[46,130],f2:[-9,2]}]},
 bracos:{s:[{p:[100,77],t:90,r:[2,-40],a:[100,134]},{p:[100,77],t:90,r:[39,-6],a:[100,134]},{p:[100,77],t:90,r:[4,40],a:[100,134]}]},
+coice:{s:[{p:[112,77],t:88,w:[152,54],a:[112,134],a2:[112,134]},{p:[112,78],t:82,w:[152,54],a:[112,134],a2:[76,122],f2:[3,8]}],wall:155},
+cotov:{s:[{p:[80,79],t:93,r:[14,14],a:[98,134]},{p:[86,78],t:87,r:[8,14],a:[98,134]}],wall:52},
+pranchap:{s:[line(91,133,70,{w:[152,27]}),line(91,133,69,{w:[152,28]})],wall:155},
+calc:{s:[{p:[100,77],t:90,r:[8,36],a:[100,134],a2:[100,134]},{p:[100,77],t:89,r:[10,34],a:[100,134],a2:[74,103],f2:[-3,9]}]},
+ponta:{s:[{p:[100,77],t:90,r:[4,40],a:[100,134]},{p:[101,69],t:90,r:[4,40],a:[101,126],f:[8,8]}]},
+pescoco:{s:[{p:[100,77],t:90,n:90,r:[4,40],a:[100,134]},{p:[100,77],t:90,n:52,r:[4,40],a:[100,134]}]},
 dobra:{s:[{p:[98,77],t:90,r:[2,36],a:[98,134]},{p:[78,82],t:22,r:[4,38],a:[98,134]}]}
 };
 const lerp=(a,b,k)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*k):a+(b-a)*k;
@@ -46,7 +52,7 @@ function solve(q){
 function mix(a,b,k){const o={};for(const i in a)o[i]=i in b?lerp(a[i],b[i],k):a[i];for(const i in b)if(!(i in a))o[i]=b[i];return o}
 // a sombra: palitinho preto com contorno verde e olhos acesos. O rastro claro mostra de onde o movimento sai,
 // e a parte do corpo que trabalha acende. O tamanho da aura vem do rank (data-r no body).
-const FOCO={push:'b',pull:'b',squat:'p',hinge:'p',cardio:'p',core:'t',core2:'t'},FOCOX={minhoca:'t',soco:'b',pike:'b',abraco:'p',panturrilha:'p',crianca:'t',quadril:'p',bracos:'b',dobra:'p'};
+const FOCO={push:'b',pull:'b',squat:'p',hinge:'p',cardio:'p',core:'t',core2:'t'},FOCOX={coice:'p',cotov:'b',pranchap:'t',calc:'p',ponta:'p',pescoco:'t',minhoca:'t',soco:'b',pike:'b',abraco:'p',panturrilha:'p',crianca:'t',quadril:'p',bracos:'b',dobra:'p'};
 const foco=id=>FOCOX[id]||FOCO[Object.keys(LAD).find(k=>LAD[k].some(e=>(EX[e].f||e)===id))]||'t';
 function draw(id,k){
  const F=FIG[id],n=F.s.length-1,em=k=>{const x=Math.min(k*n,n-1e-6),i=Math.floor(x);return solve(mix({n:F.s[i].t,...F.s[i]},{n:F.s[i+1].t,...F.s[i+1]},x-i))},z=em(k),z0=em(0);
@@ -95,6 +101,14 @@ marcha:{n:'Marcha no lugar',m:'t',r:[30,50],leve:1,c:['Joelhos até a altura do 
 soco:{n:'Socos no ar',m:'t',r:[30,50],leve:1,c:['Um pé à frente, joelhos soltos','Alterne os braços e gire o tronco','Não trave o cotovelo no fim']},
 minhoca:{n:'Caminhada com as mãos',m:'t',r:[30,45],leve:1,c:['Incline o corpo e apoie as mãos no chão','Caminhe até a prancha e volte','Dobre os joelhos se precisar']},
 salto:{n:'Agachamento com salto',m:'t',r:[20,35],leve:1,c:['Aterrisse macio, dobrando os joelhos','Salto baixo já serve','Pare se sentir dor']},
+// versões para quem marcou dor na cervical: em pé ou na parede, com a cabeça sem peso extra
+coice:{n:'Extensão de quadril em pé',m:'r',v:4,r:[10,18],lado:1,c:['Mãos na parede, tronco firme','Leve uma perna esticada para trás, apertando o glúteo','Movimento curto, sem arquear a lombar']},
+dobraf:{n:'Dobradiça de quadril',f:'dobra',m:'r',v:4,r:[12,20],c:['Quadril para trás, costas retas','Joelhos levemente dobrados','Volte apertando os glúteos']},
+cotov:{n:'Empurrar cotovelos na parede',m:'r',v:4,r:[10,18],c:['De costas para a parede, pés um passo à frente','Aperte os cotovelos na parede e afaste as costas dela','Junte as escápulas, com os ombros longe das orelhas']},
+pranchap:{n:'Prancha na parede',m:'t',r:[20,45],c:['Antebraços na parede, pés um passo atrás','Corpo em linha reta, abdômen firme','Respire, não prenda o ar']},
+calc:{n:'Calcanhar no glúteo',m:'t',r:[30,50],leve:1,c:['Em pé, leve um calcanhar por vez para trás','Ritmo de marcha, sem pular','Pise macio, com o tronco alto']},
+ponta:{n:'Subir na ponta dos pés',m:'t',r:[30,45],leve:1,c:['Suba na ponta dos dois pés e desça devagar','Apoie a mão na parede se precisar','Tornozelos firmes, sem cair para fora']},
+pescoco:{n:'Movimento leve do pescoço',c:['Olhe devagar para baixo e volte ao centro','Depois vire para um lado e para o outro','Só até onde for confortável, sem girar em círculo e sem puxar com as mãos']},
 abraco:{n:'Joelho ao peito em pé',c:['Suba um joelho e puxe com as mãos até onde for confortável','Alterne os lados, com o tronco alto','Precisa de equilíbrio? Fique perto da parede']},panturrilha:{n:'Panturrilha na parede',c:['Mãos na parede, uma perna à frente e a outra esticada atrás','Calcanhar de trás no chão, leve o corpo à frente','Troque de lado na metade']},crianca:{n:'Postura da criança',c:['Sente nos calcanhares e alongue os braços à frente']},
 quadril:{n:'Alongamento de quadril',c:['Leve o quadril à frente. Troque de lado na metade']},bracos:{n:'Círculos com os braços',c:['Círculos amplos, para frente e para trás']},
 dobra:{n:'Dobradiça de quadril',c:['Quadril para trás, costas retas, volte apertando os glúteos']}
@@ -102,4 +116,7 @@ dobra:{n:'Dobradiça de quadril',c:['Quadril para trás, costas retas, volte ape
 const LAD={push:['parede','inclinada','joelhos','flexao','pausa','declinada'],squat:['sentar','meio','agachar','agpausa','afundo','bulgaro'],hinge:['ponte','pontep','ponte1'],pull:['w','superman','remada'],core:['pranchaj','prancha','escalador'],core2:['inseto','cachorro'],cardio:['marcha','soco','minhoca','salto']};
 const LADN={push:'Empurrar',squat:'Pernas',hinge:'Glúteos',pull:'Costas',core:'Abdômen'};
 
-const ERRO={parede:'cabeça indo antes do peito',inclinada:'quadril caindo',joelhos:'empinar o quadril',flexao:'quadril caindo',pausa:'relaxar o corpo embaixo',declinada:'lombar afundando',sentar:'despencar na cadeira',meio:'joelhos caindo para dentro',agachar:'calcanhar saindo do chão',agpausa:'curvar as costas embaixo',afundo:'joelho da frente caindo para dentro',bulgaro:'inclinar demais o tronco',ponte:'empurrar com a lombar',pontep:'soltar o glúteo na pausa',ponte1:'deixar o quadril girar',w:'encolher os ombros',superman:'jogar a cabeça para trás',remada:'arredondar as costas',pranchaj:'quadril caindo',prancha:'quadril caindo ou alto demais',escalador:'quadril subindo a cada troca',inseto:'lombar saindo do chão',cachorro:'girar o quadril',marcha:'inclinar o tronco para trás',soco:'travar o cotovelo',minhoca:'deixar o quadril cair na prancha',salto:'cair com a perna esticada',abraco:'curvar o tronco para alcançar o joelho',panturrilha:'tirar o calcanhar de trás do chão',crianca:'prender a respiração',quadril:'arquear a lombar',bracos:'encolher os ombros',dobra:'curvar as costas'};
+const ERRO={coice:'inclinar o tronco para a frente',dobraf:'curvar as costas',cotov:'empurrar a cabeça contra a parede',pranchap:'deixar a cabeça cair para a frente',calc:'arquear a lombar',ponta:'despencar na descida',pescoco:'forçar até doer',parede:'cabeça indo antes do peito',inclinada:'quadril caindo',joelhos:'empinar o quadril',flexao:'quadril caindo',pausa:'relaxar o corpo embaixo',declinada:'lombar afundando',sentar:'despencar na cadeira',meio:'joelhos caindo para dentro',agachar:'calcanhar saindo do chão',agpausa:'curvar as costas embaixo',afundo:'joelho da frente caindo para dentro',bulgaro:'inclinar demais o tronco',ponte:'empurrar com a lombar',pontep:'soltar o glúteo na pausa',ponte1:'deixar o quadril girar',w:'encolher os ombros',superman:'jogar a cabeça para trás',remada:'arredondar as costas',pranchaj:'quadril caindo',prancha:'quadril caindo ou alto demais',escalador:'quadril subindo a cada troca',inseto:'lombar saindo do chão',cachorro:'girar o quadril',marcha:'inclinar o tronco para trás',soco:'travar o cotovelo',minhoca:'deixar o quadril cair na prancha',salto:'cair com a perna esticada',abraco:'curvar o tronco para alcançar o joelho',panturrilha:'tirar o calcanhar de trás do chão',crianca:'prender a respiração',quadril:'arquear a lombar',bracos:'encolher os ombros',dobra:'curvar as costas'};
+// lembrete de pescoço neutro que entra em primeiro lugar para quem marcou a cervical
+const CERV={parede:'Nuca comprida, orelha alinhada com o ombro',inclinada:'Nuca comprida, olhar no assento, sem projetar o queixo',joelhos:'Olhar no chão entre as mãos, sem projetar o queixo',dobraf:'O pescoço acompanha as costas, olhar no chão à frente',dobra:'O pescoço acompanha as costas, olhar no chão à frente',cotov:'Queixo levemente recolhido, sem apertar a cabeça na parede',remada:'Pouco peso no começo, olhar no chão à frente e ombros longe das orelhas',pranchap:'Orelha alinhada com o ombro, olhar na parede',pranchaj:'Olhar no chão entre as mãos. O pescoço cansou, a série acabou',inseto:'Cabeça sempre apoiada, com uma toalha dobrada embaixo se ajudar',cachorro:'Olhar no chão, nuca alinhada com as costas',crianca:'Descanse a testa no chão ou em uma almofada',abraco:'Traga o joelho até você, sem curvar o pescoço'};
+const cues=(p,e)=>p.dor?.includes('cervical')&&e!=='pescoco'?[CERV[e]||'Pescoço solto, olhar para a frente, ombros longe das orelhas',...EX[e].c]:EX[e].c;

@@ -8,6 +8,7 @@ const nivel=x=>{let n=1;while(x>=custo(n)){x-=custo(n);n++}return{n,x,de:custo(n
 const ATR=[['for','Força','Flexões e costas'],['agi','Agilidade','Pernas, glúteos e fôlego'],['res','Resistência','Abdômen e minutos de treino'],['vit','Vitalidade','Água e alimentação'],['rec','Recuperação','Sono, caminhada e mobilidade']];
 const ATRDE={push:'for',pull:'for',squat:'agi',hinge:'agi',cardio:'agi',core:'res',core2:'res'};
 const FAM={};for(const k in LAD)for(const e of LAD[k])FAM[e]=k;
+Object.assign(FAM,{coice:'hinge',dobraf:'hinge',cotov:'pull',pranchap:'core',calc:'cardio',ponta:'cardio'});
 const AGUAN=[[0,'Seco'],[1,'Gota'],[3,'Copo cheio'],[7,'Fonte'],[14,'Riacho'],[21,'Rio'],[30,'Cachoeira'],[45,'Lago'],[60,'Mar'],[90,'Oceano']];
 const segunda=d=>add(d,-((pd(d).getDay()+6)%7));
 const aguaMeta=p=>p?.sexo==='m'?8:7;
@@ -22,7 +23,7 @@ function sistema(D,p){
    else{S.treinos++;const ex=s.ex||[];x+=XP.treino+XP.ex*Math.min(6,ex.length);a.res+=Math.min(2,(s.min||0)/20);if(ant&&diff(ant,d)>=5)x+=XP.volta;ant=d;
     for(const e of ex){if(!e.r?.length)continue;const f=FAM[e.e],m=Math.max(...e.r.map(Number)),q=recorde(S.best,e);if(f)a[ATRDE[f]]++;
      const b=S.best[e.e]||={v0:m,v:m,m:e.m,q:0,d0:d};if(q){r++;b.q++;b.d=d;if(f)a[ATRDE[f]]++}b.v=Math.max(b.v,m);
-     if(f&&f!=='cardio'&&f!=='core2'){const l=LAD[f].indexOf(e.e);if(topo[f]!=null&&l>topo[f])S.sobe++;topo[f]=Math.max(topo[f]??l,l)}}
+     if(f&&f!=='cardio'&&f!=='core2'){const l=LAD[f].indexOf(e.e);if(l>=0&&topo[f]!=null&&l>topo[f])S.sobe++;if(l>=0)topo[f]=Math.max(topo[f]??l,l)}}
     S.recs+=r;x+=XP.rec*Math.min(3,r)}}
   if(y.cam){x+=XP.cam;a.rec++;S.min+=y.cam}
   const ck=y.humor&&y.energia&&y.sono,ag=(y.agua||0)>=W,h=(y.hab||[]).filter(Boolean).length;
