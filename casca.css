@@ -1,0 +1,16 @@
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;font-display:swap;src:url(fontes/archivo.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:500;font-display:swap;src:url(fontes/chakra5.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:600;font-display:swap;src:url(fontes/chakra6.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(fontes/chakra7.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.play{padding-bottom:env(safe-area-inset-bottom,0px)}
+.quiz{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#casca{position:fixed;inset:0;z-index:40;overflow:auto;-webkit-overflow-scrolling:touch;background:#050805;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#casca[hidden]{display:none}
+#casca>div{max-width:560px;min-height:100%;margin:0 auto;display:grid;align-content:center;gap:14px}
+#casca img{width:84px;height:84px;border-radius:20px;justify-self:center;border:1px solid #1c7a42}
+#casca h1{font-size:30px}#casca ul,#casca ol{margin:0;padding-left:22px;display:grid;gap:10px}
+#casca .lig{display:flex;gap:12px;align-items:flex-start;text-align:left;cursor:pointer}
+#casca .lig input{width:26px;height:26px;flex:none;margin:0;accent-color:#22e06b}
